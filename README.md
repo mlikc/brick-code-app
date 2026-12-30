@@ -4,7 +4,7 @@
 
 ## 下载安装
 
-前往 [Releases 页面](https://github.com/mlikc/brick-code-app/releases/latest) 下载 `brick-code-app-v1.0.0.apk`，发送到安卓手机直接安装即可。
+点击直接下载：[brick-code-app-v1.0.0.apk](https://github.com/mlikc/brick-code-app/raw/downloads/brick-code-app-v1.0.0.apk)（约 50 MB），下载后发送到安卓手机直接安装即可。
 
 ## 主要功能
 
