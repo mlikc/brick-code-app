@@ -4,6 +4,7 @@ import '../services/brick_repository.dart';
 import '../theme/app_theme.dart';
 import '../widgets/part_card.dart';
 import 'part_detail_screen.dart';
+import 'photo_scan_screen.dart';
 
 class LookupScreen extends StatefulWidget {
   final BrickRepository repo;
@@ -197,6 +198,22 @@ class _LookupScreenState extends State<LookupScreen> {
                                 onPressed: () {
                                   _controller.clear();
                                   setState(() => _onlineNotice = null);
+                                },
+                              ),
+                            if (query.isEmpty)
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.camera_alt_outlined,
+                                  size: 21,
+                                ),
+                                tooltip: '拍照识砖 / 数字码',
+                                onPressed: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          PhotoScanScreen(repo: widget.repo),
+                                    ),
+                                  );
                                 },
                               ),
                             if (query.isNotEmpty)

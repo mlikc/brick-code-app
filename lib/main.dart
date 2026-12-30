@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'screens/blueprints_screen.dart';
 import 'screens/lookup_screen.dart';
+import 'screens/photo_scan_screen.dart';
 import 'screens/tools_screen.dart';
 import 'services/brick_repository.dart';
 import 'theme/app_theme.dart';
@@ -103,6 +104,7 @@ class _HomeShellState extends State<_HomeShell> {
   Widget build(BuildContext context) {
     final pages = [
       LookupScreen(repo: widget.repo),
+      PhotoScanScreen(repo: widget.repo),
       BlueprintsScreen(repo: widget.repo),
       ColorsScreen(repo: widget.repo),
       FavoritesAndBomScreen(repo: widget.repo),
@@ -120,6 +122,11 @@ class _HomeShellState extends State<_HomeShell> {
             label: '查零件',
           ),
           NavigationDestination(
+            icon: Icon(Icons.camera_alt_outlined),
+            selectedIcon: Icon(Icons.camera_alt_rounded),
+            label: '拍照识别',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.architecture_outlined),
             selectedIcon: Icon(Icons.architecture_rounded),
             label: '图纸库',
@@ -132,7 +139,7 @@ class _HomeShellState extends State<_HomeShell> {
           NavigationDestination(
             icon: Icon(Icons.checklist_rtl_outlined),
             selectedIcon: Icon(Icons.checklist_rtl_rounded),
-            label: '清单与收藏',
+            label: '清单',
           ),
         ],
       ),

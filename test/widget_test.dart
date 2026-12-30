@@ -1,7 +1,9 @@
 import 'package:brick_code_app/models/brick_part.dart';
 import 'package:brick_code_app/models/part_geometry.dart';
 import 'package:brick_code_app/services/gobricks_api.dart';
+import 'package:brick_code_app/services/part_recognition_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('GoBricksApi.normalizeQueryId', () {
@@ -121,6 +123,52 @@ void main() {
         'https://cdn.rebrickable.com/media/parts/ldraw/4/3001.png',
       );
       expect(part.fullGdsCode('010'), 'GDS-542-010');
+    });
+  });
+
+  group('PartRecognitionService', () {
+    test('extracts GDS and LEGO codes including embossed OCR typos', () {
+      const sample = 'LEGO © 3OO1  GDS-542-080  3023  15068b  gds 509';
+      final codes = PartRecognitionService.extractPartCodes(sample);
+      expect(codes, contains('GDS-542'));
+      expect(codes, contains('GDS-509'));
+      expect(codes, contains('3023'));
+      expect(codes, contains('15068b'));
+      expect(codes, contains('3001'));
+    });
+
+    test('matches closest GoBricks color accurately', () {
+      final palette = [
+        const BrickColor(
+          gds: '010',
+          lego: '21',
+          bl: '5',
+          ldr: '4',
+          nameZh: '亮红色',
+          nameEn: 'Red',
+          lddName: 'Bright Red',
+          hex: '#C91A09',
+          isTrans: false,
+          group: '红粉系',
+        ),
+        const BrickColor(
+          gds: '050',
+          lego: '23',
+          bl: '7',
+          ldr: '1',
+          nameZh: '亮蓝色',
+          nameEn: 'Blue',
+          lddName: 'Bright Blue',
+          hex: '#0055BF',
+          isTrans: false,
+          group: '蓝色系',
+        ),
+      ];
+      final matched = PartRecognitionService.matchClosestColor(
+        const Color(0xFFD02010),
+        palette,
+      );
+      expect(matched.gds, '010');
     });
   });
 }
